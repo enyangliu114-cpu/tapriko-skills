@@ -1,147 +1,165 @@
 ![Tapriko Skills — 10 skills and a Studio plugin](tapriko-skills.png)
 
-[Install](#install-with-your-agent) · [Upload a frontend](#upload-the-frontend-in-studio) · [Upload Admin](#upload-a-private-admin-panel) · [Open Admin](#open-your-private-admin-panel) · [Publish](#publish-your-app) · [Analytics](#view-your-app-on-tapriko) · [All skills](#try-a-skill)
+<p align="center"><strong>Build mini-apps and games with your coding agent. Check them locally and publish on Tapriko.</strong></p>
+
+<p align="center">
+  <a href="#install-with-your-agent">Install</a> ·
+  <a href="#build-your-first-mini-app">Demo</a> ·
+  <a href="#try-a-skill">10 skills</a> ·
+  <a href="#upload-the-frontend-in-studio">Upload</a> ·
+  <a href="#upload-a-private-admin-panel">Admin</a> ·
+  <a href="#publish-your-app">Publish</a> ·
+  <a href="#view-your-app-on-tapriko">Analytics</a>
+</p>
 
 ## Install with your agent
 
-Copy this prompt into Codex, Claude Code, Cursor, Antigravity or Orca.
+Paste this into **Codex**, **Claude Code**, **Cursor**, **Antigravity** or **Orca**.
 
 ```text
-Install and verify the Tapriko skills and Studio plugin for this agent.
+Install and verify all 10 Tapriko skills and the Studio plugin for this agent.
 Follow https://raw.githubusercontent.com/enyangliu114-cpu/tapriko-skills/main/INSTALL.md
 ```
 
-The installer supports macOS and Linux with Node.js 22.18+, npm, curl and unzip. You can install without a GitHub account or an existing Tapriko project. If your host asks for plugin approval, review the requested access before enabling it.
+Start a new session and ask **“Which Tapriko skills can I use?”** You should see ten skills. You can try the demo without a Tapriko account.
 
-## Choose a workflow
+<details>
+<summary><strong>Requirements and terminal install</strong></summary>
 
-Open **Tapriko Studio** in a new session. If you see the workflow picker, choose a task, edit the example and select **Copy prompt**. Paste it into your agent to get started. If you see **Projects**, open your project and continue with the upload guide below.
+Automatic setup supports macOS and Linux with Node.js 22.18+, npm, curl and unzip. Codex, Claude Code and Orca also need their host CLI. Review any plugin approval request in your host.
 
-<p align="center">
-  <img src="studio-create.png" width="46%" alt="The light Studio panel with Create an app selected and a habit tracker prompt">
-  &nbsp;
-  <img src="studio-check.png" width="46%" alt="The dark Studio panel with Check a build selected and an offline check prompt">
-</p>
-
-## Upload the frontend in Studio
-
-The **Frontend** and **Admin** tabs appear when the plugin uses the full local Studio runtime. If you only see the prompt picker, select **Open web Studio** and follow the [Cloud upload guide](https://tapriko.com/docs/developer-guide).
-
-The screenshots use a sample app called **Daily Habits** on a local test server. Choose your own server and account. For a private Admin panel, use a server that supports both targets from the start.
-
-1. Open your project in the plugin. Select **Frontend → Connect**. Check the destination and account, approve the connection in your browser and return to Studio.
-2. Choose **Check → Run Checks**. Fix any errors, then click **Select Version & Upload**.
-3. In **Upload**, set **Target** to **Mini-App Frontend**. Pick the right **Target App**. For a new app, click **New App**, enter the name and category, then select **Create App**.
-4. Enter an unused **Version** such as `1.0.0`, confirm the category and add release notes. Leave **Save private source snapshot** unchecked if it appears. Click **Upload Frontend**.
-
-<p align="center">
-  <img src="studio-diagnostics.png" width="48%" alt="Studio Check results with Select Version and Upload at the bottom">
-  <img src="studio-frontend.png" width="48%" alt="The Upload tab with Mini-App Frontend, Daily Habits, version 1.0.0 and the Upload Frontend button">
-</p>
-
-Look for a build number below **Publish in Tapriko Console**. This is a development build. Your live version stays unchanged. You can now [publish the frontend](#publish-your-app) or add a private panel for the same app.
-
-<p align="center"><img src="studio-front-receipt.png" width="542" alt="Studio confirms development build 1 and links to the Tapriko Console"></p>
-
-## Upload a private Admin panel
-
-An Admin panel is a separate web app that only the owner can open in Tapriko. It requires a compatible full server. If **Admin Panel** is disabled, check which server Studio is connected to. Tapriko Cloud at tapriko.com accepts frontend builds and provides its own [analytics dashboard](#view-your-app-on-tapriko).
-
-### Start with a template or build your own
-
-Select **Admin** at the top of the plugin. If a panel is already linked, Studio shows its preview. Use **Admin Folder** to change the linked folder.
-
-| Starting point | What to do in Studio |
-| --- | --- |
-| Use the template | Select **Create Starter Admin**. Customize the starter's pages, navigation and actions for your app. |
-| Use your own dashboard | Build your HTML, React or Vue project in a separate folder. Select **Browse**, choose the folder containing `index.html` and click **Link Admin & Preview**. For a compiled project, choose the output folder, usually `dist/`. |
-
-<p align="center"><img src="studio-admin-link.png" width="600" alt="The Admin tab offers Browse and Link Admin and Preview for an existing project, or Create Starter Admin for a new one"></p>
-
-### Check and upload the panel
-
-1. Test the dashboard in **Simulator**. With **Admin** still selected, run **Check → Run Checks**. If you see **Project busy**, wait for the build to finish and run the checks again.
-2. Click **Select Version & Upload**. Verify **Target → Admin Panel** and choose the **same Target App** as the frontend. Check both the app name and code.
-3. Enter the panel version and notes. Keep **Save private source snapshot** unchecked. Click **Upload Admin** and wait for the panel number.
-
-<p align="center"><img src="studio-admin.png" width="550" alt="Upload Admin Panel in the plugin, targeting Daily Habits with the source snapshot option off"></p>
-
-Keep server code and credentials outside both web folders. If your dashboard needs a backend service, deploy it separately and select its version in [Combined Release](#release-the-frontend-and-admin-together).
-
-## Open your private Admin panel
-
-**Right after upload**, click **Open Private Admin** at the bottom of Studio. You can inspect the panel before publishing the app.
-
-<p align="center"><img src="studio-admin-receipt.png" width="542" alt="After Upload Admin, Studio offers Open Admin and Releases and Open Private Admin"></p>
-
-**To return later**, sign in as the app owner on the same Tapriko server. Select the app and choose **Releases → Private Admin**. You can also open `/admin` on that server and choose **Open Admin** next to the app.
-
-![The Releases page on a full server with Private Admin and Combined Release in the upper right](admin-entry.png)
-
-Check the app name at the top left. If you see an older release, choose **Latest upload** in the top-right version menu when available. This example shows the starter dashboard. Your own panel shows the pages you built.
-
-![Daily Habits starter dashboard with Overview, Content, Users, Orders and Settings, showing Latest upload 1](private-admin.png)
-
-## Publish your app
-
-### Publish a frontend
-
-1. Click **Publish in Tapriko Console** in the plugin. In **Releases → Dev Builds & History**, match the version and build number to the upload confirmation. Choose **Preview** and test the app.
-2. Choose **Quick Publish** to open release setup. To test with others first, add their accounts under **Testers**, choose **Set as Trial** and share the trial link only with them. When ready, select **Publish** under **Trial Build**.
-
-![Development build 1.0.0 with Preview, Set as Trial and Quick Publish](review-build.png)
-
-3. In **First Release Setup**, confirm **App Name** and **Category**, add the short and long descriptions and check **Store Preview**.
-4. On Tapriko Cloud, choose **Release Audience**. Select **Private → Publish for Myself** for immediate access or **Public → Submit for Public Review** to reach everyone after approval. Paid listings and public desktop downloads also need a preview.
-5. Follow the review in **Releases**. For updates, the existing public version stays live during review.
-
-<p align="center"><img src="publish-build.png" width="780" alt="Cloud release form with Public selected, a store preview and Submit for Public Review for version 1.0.0"></p>
-
-### Release the frontend and Admin together
-
-On a full server, choose **Open Admin & Releases** in the plugin or **Combined Release** in the console. Under **Trial**, select the **Mini-app frontend**, **Admin panel** and any **Backend service** the app needs. Click **Publish to Trial** and test both the app and the owner dashboard.
-
-![Combined Release in Trial with the frontend and Admin panel selected and no backend service required](combined-release.png)
-
-When ready, open **Live → Use Trial Versions**, verify each version and confirm **Publish to Live**. The Admin panel stays private to the owner.
-
-## View your app on Tapriko
-
-Open [Tapriko Console](https://tapriko.com/studio) directly in your browser and sign in as the app owner. Pick the app under **My Mini-Apps**. Use **Releases** to check versions and review status, **Testers** to manage trial access and **Earnings** to see revenue.
-
-For a public app, open **Data & Tools → Analytics**. **Opens** includes guests. **Visitors** counts signed-in accounts. Your own signed-in opens are excluded. The chart below uses sample data.
-
-![Tapriko Console showing the Analytics menu, seven days of sample activity and the Opens and Visitors controls](console-analytics.png)
-
-## Try a skill
-
-Use the skill picker or type the skill name in your agent. Codex accepts the examples below. In Claude Code, type `/tapriko-check` or another installed skill name.
-
-| Skill | Example request |
-| --- | --- |
-| `$tapriko` | Check what is installed and help me get started. |
-| `$tapriko-create` | Build a habit tracker with editable labels. |
-| `$tapriko-game` | Make this game playable in landscape on phones and desktops. |
-| `$tapriko-studio` | Open Tapriko Studio. |
-| `$tapriko-edit` | Apply this visual edit and keep the button behavior intact. |
-| `$tapriko-check` | Check my dist folder for file and size problems without uploading. |
-| `$tapriko-upload` | Prepare a development upload and check the target app and version. |
-| `$tapriko-sdk` | Add sign-in while keeping guest access. |
-| `$tapriko-source` | List available source versions for this app code. |
-| `$tapriko-admin` | Link my existing private Admin panel. |
-
-## What the plugin does
-
-The standalone plugin provides a prompt picker and a link to [web Studio](https://tapriko.com/studio). On MCP hosts, use `list_tapriko_skills`, `check_tapriko_build` and `open_tapriko_studio`. The local preflight checks file paths, device settings and size limits. It never executes or uploads your build. The Orca panel runs in a sandbox and the check skill includes a local script.
-
-The installer can use a compatible local Studio runtime if you already have it. The local simulator, visual editing service, Unity integration and full CLI require that separate runtime. Source sharing, private Admin and backend features also require a compatible server. The standalone bundle contains only skills, the agent plugin and setup files.
-
-## Install from a terminal
-
-For Codex on macOS or Linux, run the following command. Replace `codex` with `claude-code`, `cursor`, `antigravity` or `orca` for another host. Use `test` to verify the bundle in a temporary folder without registering a plugin.
+For Codex, run the command below. Replace `codex` with `claude-code`, `cursor`, `antigravity` or `orca` for another host.
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/enyangliu114-cpu/tapriko-skills/main/install.mjs | node --input-type=module - codex
 ```
 
-For a reviewable local install, download [install.mjs](install.mjs) and [Tapriko-Skills.zip](Tapriko-Skills.zip) into the same directory. Review the files, then run `node install.mjs codex`. See [installation and verification](INSTALL.md) for host paths and troubleshooting.
+To inspect the files first, download [install.mjs](install.mjs) and [Tapriko-Skills.zip](Tapriko-Skills.zip) into the same folder. Review the installer and run `node install.mjs test` to verify the bundle without registering a plugin. Run `node install.mjs codex` to install it.
+
+See [installation and verification](INSTALL.md) for paths, permissions and troubleshooting.
+
+</details>
+
+## Build your first mini-app
+
+Open an empty folder and give your agent this prompt.
+
+```text
+Use tapriko-create to build Daily Habits in ./dist with index.html at the root.
+Track drinking water, taking a walk and reading 10 pages. Let me switch days,
+save progress locally and grow a flower with each checkmark.
+Make it work on phones and desktops. Run tapriko-check, report any issues
+and open a local preview. Keep the app local.
+```
+
+![Daily Habits demo. Checking off a walk and ten pages of reading grows the flower and brings the daily total to three.](daily-habits.gif)
+
+*One example result. To test yours, check off a habit, switch days, then come back and refresh. The checkmark should still be there.*
+
+## Try a skill
+
+Choose a skill in your agent or call it by name. For example, use `$tapriko-check` in Codex or `/tapriko-check` in Claude Code.
+
+| Skill | What to ask |
+| --- | --- |
+| `tapriko` | Which Tapriko tools are installed here? |
+| `tapriko-create` | Turn my React habit tracker into a mini-app. |
+| `tapriko-game` | Build a landscape puzzle game with touch and keyboard controls. |
+| `tapriko-studio` | Open Daily Habits in Studio. |
+| `tapriko-edit` | Move the counter above the flower and keep the buttons working. |
+| `tapriko-sdk` | Add sign-in and let guests keep playing. |
+| `tapriko-check` | Check ./dist for Cloud file and size limits without uploading. |
+| `tapriko-upload` | Check the target app and version. Wait for my approval to upload. |
+| `tapriko-admin` | Link my dashboard in ./admin and preview it privately. |
+| `tapriko-source` | List the available source versions for this app code. |
+
+## Upload the frontend in Studio
+
+Open **Tapriko Studio** in your agent. The **Projects** screen and upload controls require a separate local Studio installation.
+
+- **If you see Projects**, open your project or choose **Import → Built folder** and select `dist/`. Follow the plugin steps below.
+- **If you see the task picker**, choose a task and use **Copy prompt**. For Cloud uploads, select **Open web Studio**. If your host has no panel, call skills directly and open [Tapriko Console](https://tapriko.com/studio) in your browser.
+
+### From the plugin
+
+1. Select **Frontend → Connect**. Verify the server and account, then approve the connection in your browser.
+2. Run **Check → Run Checks**. Fix any errors and click **Select Version & Upload**.
+3. Set **Target** to **Mini-App Frontend**. Pick the **Target App**, or choose **New App**, enter a name and category and click **Create App**.
+4. Enter an unused version such as `1.0.0` and add notes. Leave **Save private source snapshot** unchecked if shown. Click **Upload Frontend**.
+
+<details>
+<summary>Show the Studio frontend upload screen</summary>
+
+<p align="center"><img src="studio-frontend.png" width="530" alt="Daily Habits selected as the frontend target with version 1.0.0 and the Upload Frontend button"></p>
+
+</details>
+
+Look for the build number below **Publish in Tapriko Console**. This is a development build. Your live version stays unchanged. You can [publish it](#publish-your-app) or add a private dashboard first.
+
+## Upload a private Admin panel
+
+A private dashboard requires a **compatible full server**. Use the same server and app for both uploads. Tapriko Cloud provides [built-in analytics](#view-your-app-on-tapriko) for frontend apps.
+
+Select **Admin** in the plugin and choose how to start.
+
+- **Use the template.** Click **Create Starter Admin**, then customize the pages, navigation and actions.
+- **Build your own.** Keep your HTML, React or Vue dashboard in a separate folder. Click **Browse**, choose the folder containing `index.html` (often `dist/`) and click **Link Admin & Preview**. Use **Admin Folder** to change an existing link.
+
+Test the panel in **Simulator**. With **Admin** selected, run **Check → Run Checks → Select Version & Upload**. Set **Target** to **Admin Panel** and match the frontend's app name and code. Enter a panel version and notes, leave the source snapshot unchecked and click **Upload Admin**.
+
+<details>
+<summary>Show the template, custom folder and Admin upload controls</summary>
+
+<p align="center"><img src="studio-admin-link.png" width="540" alt="Choose Create Starter Admin or link an existing dashboard with Browse and Link Admin and Preview"></p>
+<p align="center"><img src="studio-admin.png" width="500" alt="The Admin Panel upload form for the same Daily Habits app"></p>
+
+If **Admin Panel** is disabled, check that your server supports it. If you see **Project busy**, wait for the build to finish and rerun **Check**. Keep backend code and credentials outside both web folders.
+
+</details>
+
+### Open your private Admin panel
+
+**Right after upload**, click **Open Private Admin** in Studio. You can inspect it before publishing.
+
+**Later**, sign in as the owner on the same Tapriko server. Select your app and choose **Releases → Private Admin**, or visit `/admin` and click **Open Admin**. If an older version opens, choose **Latest upload** in the top-right menu when available.
+
+<details>
+<summary>See the starter dashboard and version menu</summary>
+
+![The Daily Habits starter Admin panel with the Latest upload selector in the top right](private-admin.png)
+
+</details>
+
+## Publish your app
+
+1. Click **Publish in Tapriko Console** in Studio. Under **Releases → Dev Builds & History**, match the version and build number. Click **Preview**.
+2. Choose **Quick Publish** to open release setup. To test with others first, add accounts under **Testers**, select **Set as Trial** and share the trial link with them. When ready, choose **Trial Build → Publish**.
+3. In **First Release Setup**, check the name, category and store preview. On Tapriko Cloud, choose a **Release Audience**.
+
+| Audience | Final step | Availability |
+| --- | --- | --- |
+| **Private** | Click **Publish for Myself**. | Immediate access for you. |
+| **Public** | Add short and long descriptions and click **Submit for Public Review**. | After approval. Track the review in **Releases**. The previous public version stays live during review. |
+
+<details>
+<summary>Show the Cloud publishing form and store preview</summary>
+
+Paid listings and public desktop downloads also require a preview.
+
+<p align="center"><img src="publish-build.png" width="740" alt="First Release Setup with Public selected and the Submit for Public Review button"></p>
+
+</details>
+
+### Release the frontend and Admin together
+
+On a full server, click **Open Admin & Releases** in Studio or **Combined Release** in the console. Under **Trial**, select the frontend, Admin panel and any separately deployed backend service. Click **Publish to Trial** and test both views.
+
+When ready, choose **Live → Use Trial Versions**, verify each version and confirm **Publish to Live**. The Admin panel stays private to the owner.
+
+## View your app on Tapriko
+
+Sign in to [Tapriko Console](https://tapriko.com/studio) as the owner and select your app under **My Mini-Apps**. Open **Releases** for build status, **Testers** for trial access or **Earnings** for revenue.
+
+For a public app, open **Data & Tools → Analytics**. **Opens** includes guests and excludes your own signed-in opens. **Visitors** counts signed-in accounts.
+
+[Installation guide](INSTALL.md) · [Developer guide](https://tapriko.com/docs/developer-guide) · [Open Tapriko Console](https://tapriko.com/studio)
