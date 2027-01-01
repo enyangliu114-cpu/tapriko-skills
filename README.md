@@ -1,12 +1,25 @@
-# Tapriko Skills
+![Tapriko Skills — 10 skills and a Studio plugin](tapriko-skills.png)
 
-Paste this into your coding agent to install all ten skills and the Studio plugin.
+## Install with your agent
+
+Copy this prompt into Codex, Claude Code, Cursor, Antigravity or Orca.
 
 ```text
-Install the Tapriko skills and Studio plugin for this agent from https://github.com/enyangliu114-cpu/tapriko-skills by following INSTALL.md. Run the self-check and tell me if the host needs approval or a restart.
+Install and verify the Tapriko skills and Studio plugin for this agent.
+Follow https://raw.githubusercontent.com/enyangliu114-cpu/tapriko-skills/main/INSTALL.md
 ```
 
-The installer supports Codex, Claude Code, Cursor, Antigravity and Orca on macOS and Linux. It needs Node.js 22.18 or newer, npm, curl and unzip. No GitHub sign-in or Tapriko project is required. A host may ask you to approve its plugin.
+The installer supports macOS and Linux with Node.js 22.18+, npm, curl and unzip. You can install without a GitHub account or an existing Tapriko project. If your host asks for plugin approval, review the requested access before enabling it.
+
+## Choose a workflow
+
+Open **Tapriko Studio** in a new session. Choose a task, edit the example and select **Copy prompt**. Paste it into your agent to get started.
+
+<p align="center">
+  <img src="studio-create.png" width="46%" alt="The light Studio panel with Create an app selected and a habit tracker prompt">
+  &nbsp;
+  <img src="studio-check.png" width="46%" alt="The dark Studio panel with Check a build selected and an offline check prompt">
+</p>
 
 ## Try a skill
 
